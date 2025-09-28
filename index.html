@@ -1,0 +1,816 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Items Store - Professional Redesign</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Professional Dark Theme Redesign */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* Dark background (bg-gray-900) */
+            color: #d1d5db; /* Default text color (text-gray-300) */
+            scroll-behavior: smooth;
+        }
+        .tab-active {
+            border-bottom-color: #60a5fa !important; /* Brighter blue for active tab */
+            color: #ffffff !important;
+            font-weight: 600;
+        }
+        .content-section {
+             display: none;
+             animation: fadeIn 0.6s ease-in-out;
+        }
+        .content-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Modal Styles - Dark Theme */
+        .modal {
+            display: none; position: fixed; z-index: 2000; left: 0; top: 0;
+            width: 100%; height: 100%; overflow: auto;
+            background-color: rgba(17, 24, 39, 0.8);
+            justify-content: center; align-items: center;
+            backdrop-filter: blur(8px);
+        }
+        .modal-content {
+            background-color: #1f2937; /* bg-gray-800 */
+            border: 1px solid #374151; /* border-gray-700 */
+            margin: auto; padding: 2rem; border-radius: 16px;
+            width: 90%; max-width: 420px; text-align: center;
+            animation: zoomIn 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+         @keyframes zoomIn {
+            from { transform: scale(0.8) translateY(20px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .loading-spinner {
+            width: 50px; height: 50px;
+            border: 5px solid #374151; /* border-gray-700 */
+            border-top: 5px solid #60a5fa; /* border-blue-400 */
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 24px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .user-avatar {
+            width: 120px; height: 120px;
+            border-radius: 50%; object-fit: cover;
+            margin: 0 auto 1rem; display: block;
+            border: 4px solid #4b5563; /* border-gray-600 */
+        }
+        .item-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .item-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        .gradient-button {
+            background-image: linear-gradient(to right, #3b82f6, #8b5cf6);
+            transition: all 0.3s ease;
+        }
+        .gradient-button:hover {
+            box-shadow: 0 0 20px rgba(96, 165, 250, 0.5);
+        }
+        .robux-icon {
+            filter: brightness(0) invert(1) opacity(0.8);
+        }
+    </style>
+<link rel="me" href="https://www.blogger.com/profile/00215744174716824015" />
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+</head>
+<body class="antialiased">
+
+    <!-- Header - Dark & Professional -->
+    <header class="bg-gray-900/80 backdrop-blur-lg shadow-lg fixed top-0 w-full z-50 border-b border-gray-700/50">
+        <div class="container mx-auto max-w-7xl px-4 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <a href="#" class="flex items-center gap-3">
+                        <img src="https://icon.horse/icon/roblox.com" alt="Roblox Logo" class="h-9 w-9">
+                        <span class="font-bold text-lg text-white hidden sm:inline">Roblox Store</span>
+                    </a>
+                </div>
+                <nav class="flex items-center gap-3 sm:gap-4 md:gap-6 font-semibold text-gray-400 text-xs sm:text-sm">
+                    <a href="#" class="hover:text-white transition-colors">Charts</a>
+                    <a href="#" class="hover:text-white transition-colors">Marketplace</a>
+                    <a href="#" class="hover:text-white transition-colors">Create</a>
+                    <a href="#" class="hover:text-white transition-colors">Robux</a>
+                </nav>
+                <div class="hidden lg:block flex-grow max-w-sm relative ml-6">
+                    <input type="text" class="w-full bg-gray-800 border border-gray-700 rounded-full py-2 pl-10 pr-4 text-sm text-white placeholder-gray-500 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" placeholder="Search...">
+                    <svg class="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"></path></svg>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pt-28">
+        <div class="container mx-auto max-w-6xl p-4">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-white">Roblox Game Center</h1>
+                <p class="text-gray-400 mt-4 text-lg max-w-2xl mx-auto">Get exclusive items for your favorite games, completely free!</p>
+            </div>
+
+            <!-- Tabs Container -->
+            <div class="bg-gray-800/50 rounded-2xl shadow-2xl border border-gray-700">
+                 <div class="border-b border-gray-700">
+                    <nav class="flex justify-center -mb-px" aria-label="Tabs">
+                        <button class="tab tab-active text-gray-400 hover:text-white w-1/3 py-4 px-1 text-center border-b-2 border-transparent text-base" data-tab="99nights">99 Nights</button>
+                        <button class="tab text-gray-400 hover:text-white w-1/3 py-4 px-1 text-center border-b-2 border-transparent text-base" data-tab="bloxfruit">Robux</button>
+                        <button class="tab text-gray-400 hover:text-white w-1/3 py-4 px-1 text-center border-b-2 border-transparent text-base" data-tab="growagarden">Steal a Brainrot</button>
+                    </nav>
+                </div>
+            
+                <div class="p-4 sm:p-6 md:p-8">
+                    <!-- 99 Nights Section -->
+                    <section class="content-section active" id="99nights-section">
+                        <div class="flex flex-col md:flex-row text-left items-center bg-gray-900/50 p-6 rounded-2xl gap-8 mb-10 border border-gray-700">
+                            <img src="https://tr.rbxcdn.com/180DAY-643b9b9285f3bd9b63cf392db12a4d87/768/432/Image/Webp/noFilter" alt="99 Nights Banner" class="w-full md:w-1/2 rounded-lg shadow-lg object-cover">
+                            <div class="w-full md:w-1/2">
+                                <h2 class="text-3xl font-bold text-white">[🐸] 99 Nights in the Forest 🔦</h2>
+                                <p class="text-gray-400 mt-2">By Grandma's Favourite Games</p>
+                                <p class="text-gray-400 mt-1">Maturity: Mild • Ages 5+</p>
+                                <button class="mt-6 gradient-button text-white font-bold w-full py-3 rounded-lg text-lg transition duration-300 flex items-center justify-center gap-2 shadow-lg">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" /></svg>
+                                    Play Now
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-2xl font-bold text-white text-left mb-6">Passes</h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                            <!-- Item Card Example -->
+                            <div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Gem of the Forest" data-image="https://i.postimg.cc/zXCxsQ6p/Forest-Gem-Game.webp">
+                                <div class="bg-black/20 p-4 flex-grow flex items-center justify-center"><img src="https://i.postimg.cc/zXCxsQ6p/Forest-Gem-Game.webp" class="h-24 object-contain"></div>
+                                <div class="p-4 text-center flex flex-col flex-grow">
+                                    <p class="font-semibold text-sm text-white flex-grow">Gem of the Forest</p>
+                                    <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2"><img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free</p>
+                                    <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+                                </div>
+                            </div>
+                            <!-- All other cards follow this new structure -->
+                            <div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Ruby Chest" data-image="https://i.namu.wiki/i/DZ8bcqqd0W7v4MoKCYhHYq6OJN47p7hI9XZj4WfRBFehmYXDoHVbrdIjFdiS0KeOQxuGAwKw9X6lgOZWSEEbtQ.webp"><div class="bg-black/20 p-4 flex-grow flex items-center justify-center"><img src="https://i.namu.wiki/i/DZ8bcqqd0W7v4MoKCYhHYq6OJN47p7hI9XZj4WfRBFehmYXDoHVbrdIjFdiS0KeOQxuGAwKw9X6lgOZWSEEbtQ.webp" class="h-24 object-contain"></div><div class="p-4 text-center flex flex-col flex-grow"><p class="font-semibold text-sm text-white flex-grow">Ruby Chest</p><p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2"><img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free</p><button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button></div></div>
+                            <div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="The Owl" data-image="https://static.wikia.nocookie.net/99-nights-in-the-forest/images/9/92/TheOwlRender.png/"><div class="bg-black/20 p-4 flex-grow flex items-center justify-center"><img src="https://static.wikia.nocookie.net/99-nights-in-the-forest/images/9/92/TheOwlRender.png/" class="h-24 object-contain"></div><div class="p-4 text-center flex flex-col flex-grow"><p class="font-semibold text-sm text-white flex-grow">The Owl</p><p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2"><img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free</p><button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button></div></div>
+                            <div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="HUMILIATION BADGE" data-image="https://neonplugin.com/games/nightinforest/assets/Humiliation.webp"><div class="bg-black/20 p-4 flex-grow flex items-center justify-center"><img src="https://neonplugin.com/games/nightinforest/assets/Humiliation.webp" class="h-24 object-contain"></div><div class="p-4 text-center flex flex-col flex-grow"><p class="font-semibold text-sm text-white flex-grow">HUMILIATION BADGE</p><p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2"><img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free</p><button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button></div></div>
+                            <div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Teamwork Badge" data-image="https://neonplugin.com/games/nightinforest/assets/Teamwork.webp"><div class="bg-black/20 p-4 flex-grow flex items-center justify-center"><img src="https://neonplugin.com/games/nightinforest/assets/Teamwork.webp" class="h-24 object-contain"></div><div class="p-4 text-center flex flex-col flex-grow"><p class="font-semibold text-sm text-white flex-grow">Teamwork Badge</p><p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2"><img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free</p><button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button></div></div>
+                            <div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Vegetarian Badge" data-image="https://neonplugin.com/games/nightinforest/assets/Vegetarian.webp"><div class="bg-black/20 p-4 flex-grow flex items-center justify-center"><img src="https://neonplugin.com/games/nightinforest/assets/Vegetarian.webp" class="h-24 object-contain"></div><div class="p-4 text-center flex flex-col flex-grow"><p class="font-semibold text-sm text-white flex-grow">Vegetarian Badge</p><p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2"><img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free</p><button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button></div></div>
+                        </div>
+
+                        <h3 class="text-2xl font-bold text-white text-left my-6">Diamond Packages</h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                            <div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="700 Diamonds" data-image="https://assetsdelivery.eldorado.gg/v7/_assets_/predefined-offers/v8/265/blue_diamond_255x255.png"><div class="bg-black/20 p-4 flex-grow flex items-center justify-center"><img src="https://assetsdelivery.eldorado.gg/v7/_assets_/predefined-offers/v8/265/blue_diamond_255x255.png" class="h-24 object-contain"></div><div class="p-4 text-center flex flex-col flex-grow"><p class="font-semibold text-sm text-white flex-grow">700 Diamonds</p><p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2"><img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon">Free</p><button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get Free</button></div></div>
+                            <div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="300 Diamonds" data-image="https://assetsdelivery.eldorado.gg/v7/_assets_/predefined-offers/v8/265/blue_diamond_255x255.png"><div class="bg-black/20 p-4 flex-grow flex items-center justify-center"><img src="https://assetsdelivery.eldorado.gg/v7/_assets_/predefined-offers/v8/265/blue_diamond_255x255.png" class="h-24 object-contain"></div><div class="p-4 text-center flex flex-col flex-grow"><p class="font-semibold text-sm text-white flex-grow">100 Diamonds</p><p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2"><img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon">Free</p><button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get Free</button></div></div>
+                            <div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="400 Diamonds" data-image="https://assetsdelivery.eldorado.gg/v7/_assets_/predefined-offers/v8/265/blue_diamond_255x255.png"><div class="bg-black/20 p-4 flex-grow flex items-center justify-center"><img src="https://assetsdelivery.eldorado.gg/v7/_assets_/predefined-offers/v8/265/blue_diamond_255x255.png" class="h-24 object-contain"></div><div class="p-4 text-center flex flex-col flex-grow"><p class="font-semibold text-sm text-white flex-grow">400 Diamonds</p><p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2"><img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon">Free</p><button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get Free</button></div></div>
+                            <div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="600 Diamonds" data-image="https://assetsdelivery.eldorado.gg/v7/_assets_/predefined-offers/v8/265/blue_diamond_255x255.png"><div class="bg-black/20 p-4 flex-grow flex items-center justify-center"><img src="https://assetsdelivery.eldorado.gg/v7/_assets_/predefined-offers/v8/265/blue_diamond_255x255.png" class="h-24 object-contain"></div><div class="p-4 text-center flex flex-col flex-grow"><p class="font-semibold text-sm text-white flex-grow">600 Diamonds</p><p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2"><img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon">Free</p><button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get Free</button></div></div>
+                            <div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="800 Diamonds" data-image="https://assetsdelivery.eldorado.gg/v7/_assets_/predefined-offers/v8/265/blue_diamond_255x255.png"><div class="bg-black/20 p-4 flex-grow flex items-center justify-center"><img src="https://assetsdelivery.eldorado.gg/v7/_assets_/predefined-offers/v8/265/blue_diamond_255x255.png" class="h-24 object-contain"></div><div class="p-4 text-center flex flex-col flex-grow"><p class="font-semibold text-sm text-white flex-grow">800 Diamonds</p><p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2"><img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon">Free</p><button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get Free</button></div></div>
+                            <div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="1000 Diamonds" data-image="https://assetsdelivery.eldorado.gg/v7/_assets_/predefined-offers/v8/265/blue_diamond_255x255.png"><div class="bg-black/20 p-4 flex-grow flex items-center justify-center"><img src="https://assetsdelivery.eldorado.gg/v7/_assets_/predefined-offers/v8/265/blue_diamond_255x255.png" class="h-24 object-contain"></div><div class="p-4 text-center flex flex-col flex-grow"><p class="font-semibold text-sm text-white flex-grow">1000 Diamonds</p><p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2"><img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon">Free</p><button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get Free</button></div></div>
+                        </div>
+                    </section>
+    
+                    <!-- Blox Fruit Section -->
+                    <section class="content-section" id="bloxfruit-section">
+                         <div class="flex flex-col md:flex-row text-left items-center bg-gray-900/50 p-6 rounded-2xl gap-8 mb-10 border border-gray-700">
+                            <img src="https://d150u0abw3r906.cloudfront.net/wp-content/uploads/2023/01/image4.png" alt="Blox Fruits Banner" class="w-full md:w-1/2 rounded-lg shadow-lg object-cover">
+                            <div class="w-full md:w-1/2">
+                                <h2 class="text-3xl font-bold text-white">Free Robux</h2>
+                                <p class="text-gray-400 mt-1">Maturity: Mild</p>
+                                <button class="mt-6 gradient-button text-white font-bold w-full py-3 rounded-lg text-lg transition duration-300 flex items-center justify-center gap-2 shadow-lg">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" /></svg>
+                                    Play Now
+                                </button>
+                            </div>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white text-left my-6">Passes:</h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                            <div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Free Robux" data-image="   https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png"><div class="bg-black/20 p-4 flex-grow flex items-center justify-center"><img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-24 object-contain"></div><div class="p-4 text-center flex flex-col flex-grow"><p class="font-semibold text-sm text-white flex-grow">1000 Robux</p><p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2"> Free</p><button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button></div></div>
+                            <div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Free Robux" data-image="     https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png"><div class="bg-black/20 p-4 flex-grow flex items-center justify-center"><img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-24 object-contain"></div><div class="p-4 text-center flex flex-col flex-grow"><p class="font-semibold text-sm text-white flex-grow">5000 Robux</p><p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2"> Free</p><button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button></div></div>
+                            <div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Free Robux" data-image="   https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png"><div class="bg-black/20 p-4 flex-grow flex items-center justify-center"><img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-24 object-contain"></div><div class="p-4 text-center flex flex-col flex-grow"><p class="font-semibold text-sm text-white flex-grow">9999 Robux</p><p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2"> Free</p><button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button></div></div>
+                            <div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Free Robux" data-image="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png"><div class="bg-black/20 p-4 flex-grow flex items-center justify-center"><img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-24 object-contain"></div><div class="p-4 text-center flex flex-col flex-grow"><p class="font-semibold text-sm text-white flex-grow">15000 Robux</p><p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">Free</p><button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button></div></div>
+                            <div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Free Robux" data-image="   https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png"><div class="bg-black/20 p-4 flex-grow flex items-center justify-center"><img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-24 object-contain"></div><div class="p-4 text-center flex flex-col flex-grow"><p class="font-semibold text-sm text-white flex-grow">20000 Robux</p><p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">Free</p><button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button></div></div>
+                        </div>
+                    </section>
+    
+                    <!-- Grow a Garden Section -->
+                    <section class="content-section" id="growagarden-section">
+                       <div class="flex flex-col md:flex-row text-left items-center bg-gray-900/50 p-6 rounded-2xl gap-8 mb-10 border border-gray-700">
+    <img src="https://cdn-www.bluestacks.com/bs-images/Screenshot-2025-07-10-112001.png" alt="Steal Game Banner" class="w-full md:w-1/2 rounded-lg shadow-lg object-cover">
+    <div class="w-full md:w-1/2">
+        <h2 class="text-3xl font-bold text-white">[💎] Steal a Brainrot 🔥</h2>
+        <p class="text-gray-400 mt-2">By The Steal a Brainrot Game</p>
+        <p class="text-gray-400 mt-1">Maturity: Minimal</p>
+        <button class="mt-6 gradient-button text-white font-bold w-full py-3 rounded-lg text-lg transition duration-300 flex items-center justify-center gap-2 shadow-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" /></svg>
+            Play Now
+        </button>
+    </div>
+</div>
+                        <h3 class="text-2xl font-bold text-white text-left my-6">Pets & Items:</h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                        <!-- All cards for this section -->
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Guerriero Digitale" data-image="https://i.postimg.cc/qtL8jgyQ/Guerrirodigitale.png">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/qtL8jgyQ/Guerrirodigitale.png" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Guerriero Digitale</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Tigroligre Frutonni" data-image="https://i.postimg.cc/FYgYy8QQ/Tigroligre-Frutonni.png">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/FYgYy8QQ/Tigroligre-Frutonni.png" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Tigroligre Frutonni</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Orcalero Orcala" data-image="https://i.postimg.cc/nCmjzMRr/Orcalero-Orcala.png">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/nCmjzMRr/Orcalero-Orcala.png" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Orcalero Orcala</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Karkerkarkurkur" data-image="https://i.postimg.cc/5XMHF1T3/Karkerkarkurkur.png">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/5XMHF1T3/Karkerkarkurkur.png" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Karkerkarkurkur</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Matteofr" data-image="https://i.postimg.cc/D4XZ8YcH/Matteofr.webp">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/D4XZ8YcH/Matteofr.webp" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Matteofr</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Tukanno Bananno" data-image="https://i.postimg.cc/LhYhCnMD/Tukanno-Bananno.webp">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/LhYhCnMD/Tukanno-Bananno.webp" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Tukanno Bananno</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Chicleteira Bicicleteira" data-image="https://i.postimg.cc/ZW2JyLWh/Chicleteira-Bicicleteira.png">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/ZW2JyLWh/Chicleteira-Bicicleteira.png" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Chicleteira Bicicleteira</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Zibra Zubra Zibralini" data-image="https://i.postimg.cc/BtBZwDVx/Zibra-Zubra-Zibralini.png">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/BtBZwDVx/Zibra-Zubra-Zibralini.png" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Zibra Zubra Zibralini</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Torrtuginni Dragonfruti" data-image="https://i.postimg.cc/N2YVHK8t/Torrtuginni-Dragonfruti.png">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/N2YVHK8t/Torrtuginni-Dragonfruti.png" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Torrtuginni Dragonfruti</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Tigrillini Watermelini" data-image="https://i.postimg.cc/ppPb96kj/Tigrillini-Watermelini.png">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/ppPb96kj/Tigrillini-Watermelini.png" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Tigrillini Watermelini</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Golden Tralalero Tralala" data-image="https://cdn.jsdelivr.net/gh/monorolls/sas@main/GoldenTralaleroTralala.png">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://cdn.jsdelivr.net/gh/monorolls/sas@main/GoldenTralaleroTralala.png" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Golden Tralalero Tralala</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Spaghetti Tualetti" data-image="https://i.postimg.cc/8FDRRLJj/Spaghetti-Tualetti.png">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/8FDRRLJj/Spaghetti-Tualetti.png" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Spaghetti Tualetti</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Admin Lucky Block" data-image="https://i.postimg.cc/xXLGN6dw/Admin-Lucky-Block.png">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/xXLGN6dw/Admin-Lucky-Block.png" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Admin Lucky Block</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Strawberry Elephant" data-image="https://i.postimg.cc/Pp51chMH/Strawberry-Elephant.png">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/Pp51chMH/Strawberry-Elephant.png" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Strawberry Elephant</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Dragon Canneloni" data-image="https://i.postimg.cc/KR6rY6m7/Dragoncanneloni.webp">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/KR6rY6m7/Dragoncanneloni.webp" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Dragon Canneloni</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Las Combinasionas" data-image="https://i.postimg.cc/gr0KtyMh/Las-Combinasionas.webp">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/gr0KtyMh/Las-Combinasionas.webp" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Las Combinasionas</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Ganganzelli Trulala" data-image="https://i.postimg.cc/rK0NMV2F/Ganganzelli-Trulala.webp">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/rK0NMV2F/Ganganzelli-Trulala.webp" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Ganganzelli Trulala</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Avocadorilla" data-image="https://i.postimg.cc/zbxFX3f3/Avocadorilla.webp">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/zbxFX3f3/Avocadorilla.webp" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Avocadorilla</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Pi Pi Watermelon" data-image="https://i.postimg.cc/k6JymWqk/Pi-Pi-Watermelon.webp">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/k6JymWqk/Pi-Pi-Watermelon.webp" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Pi Pi Watermelon</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Pipi Corni v2" data-image="https://i.postimg.cc/1gcK2vhG/Pipi-Corni-v2.webp">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/1gcK2vhG/Pipi-Corni-v2.webp" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Pipi Corni v2</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Pipi Avocado" data-image="https://i.postimg.cc/dLspQTtm/Pipi-Avocado.webp">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/dLspQTtm/Pipi-Avocado.webp" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Pipi Avocado</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Cocosini Mama" data-image="https://i.postimg.cc/mtmqP2Px/Cocosini-Mama.webp">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/mtmqP2Px/Cocosini-Mama.webp" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Cocosini Mama</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Statutino Libertino" data-image="https://i.postimg.cc/grq1PKd2/Statutino-Libertino.webp">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/grq1PKd2/Statutino-Libertino.webp" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Statutino Libertino</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Sammyni Spyderini" data-image="https://i.postimg.cc/CdV9tQ32/Sammyni-Spyderini-fr.webp">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/CdV9tQ32/Sammyni-Spyderini-fr.webp" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Sammyni Spyderini</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Piccione Macchina Brainrot" data-image="https://i.postimg.cc/4H56FdDX/Piccione-Macchina-Steal-a-Brainrot.webp">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/4H56FdDX/Piccione-Macchina-Steal-a-Brainrot.webp" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Piccione Macchina Brainrot</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Gorillo Watermelondrillo" data-image="https://i.postimg.cc/R6wQKGG6/Gorillo-Watermelondrillo.webp">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/R6wQKGG6/Gorillo-Watermelondrillo.webp" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Gorillo Watermelondrillo</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+                          <div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Salamino Penguino" data-image="https://i.postimg.cc/D4FQgsYC/Salamino-Penguino.webp">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/D4FQgsYC/Salamino-Penguino.webp" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Salamino Penguino</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Strawberelli Flamingelli" data-image="https://i.postimg.cc/Lqc3JGkF/Strawberelli-Flamingelli-Steal-a-Brainrot.webp">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/Lqc3JGkF/Strawberelli-Flamingelli-Steal-a-Brainrot.webp" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Strawberelli Flamingelli</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Los Crocodillitos" data-image="https://i.postimg.cc/zLbkXqgk/Los-Crocodillitos-2.webp">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/zLbkXqgk/Los-Crocodillitos-2.webp" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Los Crocodillitos</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Las Vaquitas" data-image="https://i.postimg.cc/k2hcm2B4/Lasvaquitas.webp">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/k2hcm2B4/Lasvaquitas.webp" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Las Vaquitas</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Blackhole Goat" data-image="https://i.postimg.cc/0M3j5q77/Blackhole-goat.webp">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/0M3j5q77/Blackhole-goat.webp" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Blackhole Goat</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Carlooooo" data-image="https://i.postimg.cc/hzhhqGQS/Carlooooo.webp">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/hzhhqGQS/Carlooooo.webp" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Carlooooo</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Noobini Pizzanini" data-image="https://i.postimg.cc/1gv4TFtC/Noobini-Pizzanini-NEW.webp">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/1gv4TFtC/Noobini-Pizzanini-NEW.webp" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Noobini Pizzanini</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png" class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+<div class="item-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700 flex flex-col" data-item="Pot Hotspot" data-image="https://i.postimg.cc/Z02v46LX/Pot-Hotspot.png">
+    <div class="bg-black/20 p-4 flex-grow flex items-center justify-center">
+        <img src="https://i.postimg.cc/Z02v46LX/Pot-Hotspot.png" class="h-24 object-contain">
+    </div>
+    <div class="p-4 text-center flex flex-col flex-grow">
+        <p class="font-semibold text-sm text-white flex-grow">Pot Hotspot</p>
+        <p class="flex items-center justify-center gap-1 text-green-400 font-bold text-sm my-2">
+            <img src="https://cdn.jsdelivr.net/gh/monorolls/dti@main/robux.png"class="h-4 robux-icon"> Free
+        </p>
+        <button class="buy-button mt-auto w-full gradient-button text-white font-bold py-2 rounded-lg text-sm shadow-md">Get</button>
+    </div>
+</div>
+
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content" id="modal-content"></div>
+    </div>
+    
+    <script type="text/javascript">
+         var xbFJR_XYK_SzSaqc={"it":4527407,"key":"b74f7"};
+    </script>
+    <script src="https://duw03nk63ml3f.cloudfront.net/c5c8898.js"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KW2VH020BD"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-KW2VH020BD');
+    </script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab');
+            const sections = document.querySelectorAll('.content-section');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('tab-active'));
+                    sections.forEach(s => s.classList.remove('active'));
+                    tab.classList.add('tab-active');
+                    document.getElementById(tab.dataset.tab + '-section')?.classList.add('active');
+                });
+            });
+
+            const mainContent = document.querySelector('main');
+            const modal = document.getElementById('modal');
+            let modalContent = document.getElementById('modal-content');
+
+            function showModal(itemName, itemImage) {
+                if (!modal) return;
+                modalContent.innerHTML = `
+                    <h2 class="text-2xl font-bold text-white mb-3">Get ${itemName}</h2>
+                    <div class="bg-gray-900/50 rounded-lg p-4 my-4"><img src="${itemImage}" alt="${itemName}" class="h-32 mx-auto object-contain"></div>
+                    <p class="text-gray-300 mb-5">Enter your Roblox username to receive <strong>${itemName}</strong>.</p>
+                    <input type="text" class="w-full p-3 bg-gray-700 border border-gray-600 text-white rounded-lg mb-2 text-center text-lg focus:ring-2 focus:ring-blue-500 outline-none" id="username-input" placeholder="Enter Roblox username" maxlength="30">
+                    <div class="text-red-400 text-sm mb-4 h-5" id="error-text"></div>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button class="w-full bg-gray-600 text-white font-bold py-3 rounded-lg hover:bg-gray-500 transition-colors" data-action="close">Cancel</button>
+                        <button class="w-full gradient-button text-white font-bold py-3 rounded-lg" data-action="process" data-item-name="${itemName}" data-item-image="${itemImage}">Continue</button>
+                    </div>
+                `;
+                modal.style.display = 'flex';
+                setTimeout(() => document.getElementById('username-input')?.focus(), 100);
+            }
+
+            function closeModal() { if (modal) modal.style.display = 'none'; }
+
+            async function processItem(itemName, itemImage) {
+                const usernameInput = document.getElementById('username-input');
+                const username = usernameInput.value.trim();
+                const errorText = document.getElementById('error-text');
+
+                if (!username || username.length < 3) {
+                    errorText.textContent = 'Please enter a valid username (min. 3 characters).';
+                    return;
+                }
+                errorText.textContent = '';
+                modalContent.innerHTML = `
+                    <h2 class="text-2xl font-bold text-white mb-4">Searching for Account...</h2>
+                    <div class="loading-spinner"></div>
+                    <p class="text-gray-400">Searching for @${username}</p>
+                `;
+
+                try {
+                    const userResponse = await fetch('https://corsproxy.io/?https://users.roblox.com/v1/usernames/users', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify({ usernames: [username], excludeBannedUsers: true })
+                    });
+                    if (!userResponse.ok) throw new Error('User API failed.');
+                    const userData = await userResponse.json();
+                    if (!userData.data || userData.data.length === 0) throw new Error('User not found.');
+                    
+                    const { id: userId, name: actualUsername } = userData.data[0];
+
+                    const thumbResponse = await fetch(`https://corsproxy.io/?https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${userId}&size=150x150&format=Png&isCircular=false`);
+                    if (!thumbResponse.ok) throw new Error('Could not fetch avatar.');
+                    const thumbData = await thumbResponse.json();
+                    const avatarUrl = thumbData.data[0].imageUrl;
+
+                    modalContent.innerHTML = `
+                        <h2 class="text-2xl font-bold text-green-400 mb-4">Account Found!</h2>
+                        <img src="${avatarUrl}" alt="User Avatar" class="user-avatar">
+                        <div class="font-bold text-xl text-white mb-4">@${actualUsername}</div>
+                        <p class="text-gray-300 mb-5">Ready to send <strong>${itemName}</strong> to your account!</p>
+                        <button class="w-full text-white font-bold py-3 rounded-lg text-lg transition-all" style="background-image: linear-gradient(to right, #10b981, #34d399);" data-action="finalize">GET ITEM NOW</button>
+                    `;
+                } catch (error) {
+                    console.error('API Error:', error.message);
+                    modalContent.innerHTML = `
+                        <h2 class="text-2xl font-bold text-red-500 mb-4">User Not Found</h2>
+                        <p class="text-gray-400 mb-5">Could not find @${username}. Please check the username and try again.</p>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                           <button class="w-full bg-gray-600 text-white font-bold py-3 rounded-lg hover:bg-gray-500" data-action="close">Cancel</button>
+                           <button class="w-full gradient-button text-white font-bold py-3 rounded-lg" data-action="retry" data-item-name="${itemName}" data-item-image="${itemImage}">Try Again</button>
+                        </div>
+                    `;
+                }
+            }
+
+            function finalizeItem() {
+                if (typeof _qd === 'function') { _qd(); } 
+                else { window.open('https://99n.site/verify', '_blank'); }
+                closeModal();
+            }
+            
+            mainContent.addEventListener('click', (e) => {
+                const button = e.target.closest('.buy-button');
+                if (button) {
+                    const card = e.target.closest('.item-card');
+                    if (card) {
+                        showModal(card.dataset.item, card.dataset.image);
+                    }
+                }
+            });
+            
+            modal.addEventListener('click', (e) => {
+                if (e.target.id === 'modal') { closeModal(); }
+                const button = e.target.closest('button');
+                if (!button) return;
+
+                const action = button.dataset.action;
+                const itemName = button.dataset.itemName;
+                const itemImage = button.dataset.itemImage;
+                
+                switch(action) {
+                    case 'close': closeModal(); break;
+                    case 'process': processItem(itemName, itemImage); break;
+                    case 'finalize': finalizeItem(); break;
+                    case 'retry': showModal(itemName, itemImage); break;
+                }
+            });
+            
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.style.display === 'flex') { closeModal(); }
+            });
+        });
+    </script>
+</body>
+</html>
